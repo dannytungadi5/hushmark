@@ -93,7 +93,7 @@ No user pilot yet. No accounts or accounting-system sync. Accuracy on crumpled, 
 
 ## Impact: who feels it and what it costs (public sources)
 
-- About 1 in 5 in-network claims were denied by HealthCare.gov plans in 2023 (56 million denials). Of denials with a stated reason, 21% were administrative and 14% an excluded service; 6% were medical necessity. Source: KFF, https://www.kff.org/private-insurance/claims-denials-and-appeals-in-aca-marketplace-plans-in-2023/
+- About 1 in 5 in-network claims were denied by HealthCare.gov plans in 2023 (86 million denials). Of denials with a stated reason, 21% were administrative and 14% an excluded service; 6% were medical necessity. Source: KFF, https://www.kff.org/private-insurance/claims-denials-and-appeals-in-aca-marketplace-plans-in-2023/
 - Insurance fraud costs the US about $308.6B a year (all lines). Source: Coalition Against Insurance Fraud, 2022 study, https://insurancefraud.org/fraud-why-care
 - OJK estimates fraud at about 5% of health insurance claims in Indonesia. Source: Kontan, 13 Jun 2025, https://keuangan.kontan.co.id/news/ojk-perkirakan-fraud-asuransi-kesehatan-5-dari-total-klaim-ini-kata-pengamat
 - Users: first-line claims handlers at small insurers, TPAs and brokers. A wrongly paid claim is leakage; a wrongly denied one is an appeal. Hushmark flags document problems so a person looks first.
