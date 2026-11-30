@@ -199,7 +199,7 @@ function wire() {
 
 function modeNote() {
   $("#mode-note").textContent = {
-    private: "Private: documents are read by Gemini Nano in your browser only. If Nano is unavailable the scan fails and you can type the fields. Nothing is uploaded.",
+    private: "Private: documents are read by Gemini Nano in your browser only. If Nano is unavailable the scan fails and you can type the fields — synthetic examples instead show their stored read. Nothing is uploaded.",
     hybrid: "Hybrid: Gemini Nano first. If this browser has no Nano, the image is sent to Gemini in the cloud through Firebase AI Logic (App Check protected). Each card shows which path ran.",
     cloud: "Cloud only: the image is sent to Gemini through Firebase AI Logic. Use this to compare speed and quality with on-device.",
   }[$("#mode").value];
