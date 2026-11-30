@@ -28,7 +28,7 @@ Common checks: missing provider, total or date, future date, filing window, miss
 - Image in, structured JSON out. The `responseSchema` and prompt are built per claim type (provider, reference, party, date, currency, total, tax, category, confidence, line items).
 - A second call drafts a short, neutral note to the claimant listing what is missing.
 - Each card shows `ON-DEVICE`, `CLOUD`, `STORED EXAMPLE READ` or `MANUAL`. AI reads use `response.inferenceSource`; synthetic stored reads and manual entry are labelled separately.
-- App Check is on (reCAPTCHA Enterprise), with debug-token support for local runs and judges. Images are downscaled to 1024px before sending (fewer tokens). One AI call reads each document (a second call drafts the claimant note when asked). On 429/503 the cloud chain is tried in order: `gemini-3.5-flash-lite`, `gemini-4-hydrogen`, `gemini-3.8-flash` (2 tries each, backoff). If all fail, a synthetic example shows its stored read (labelled STORED EXAMPLE READ), and your own upload becomes a blank card you can type in.
+- App Check is on (reCAPTCHA Enterprise), with a debug-token option for local development only. Judges need no token. Images are downscaled to 1024px before sending (fewer tokens). One AI call reads each document (a second call drafts the claimant note when asked). On 429/503 the cloud chain is tried in order: `gemini-3.5-flash-lite`, `gemini-4-hydrogen`, `gemini-3.8-flash` (2 tries each, backoff). If all fail, a synthetic example shows its stored read (labelled STORED EXAMPLE READ), and your own upload becomes a blank card you can type in.
 
 ## Gemini Nano path, hardened (still untested on real hardware)
 
@@ -56,10 +56,10 @@ Mark: scalloped seal with a check. Colors: obsidian #0B0D12, bone #F3EFE6, acid 
 
 ### Testing (App Check debug token)
 
-The Firebase project requires App Check. The deployed site uses reCAPTCHA Enterprise. To run locally, create `.env.local`:
+The Firebase project requires App Check. The deployed site uses reCAPTCHA Enterprise, so judges and visitors need no token. A debug token is only for local development on your own Firebase project. To run locally, create `.env.local`:
 
 ```
-VITE_APPCHECK_DEBUG_TOKEN=<token we gave judges in the Devpost testing instructions>
+VITE_APPCHECK_DEBUG_TOKEN=<a debug token you register in your own Firebase console>
 ```
 
 or in the browser console: `localStorage.setItem("cc_appcheck_debug", "<token>")` then reload. Do not commit tokens.
