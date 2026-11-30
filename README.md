@@ -27,8 +27,8 @@ Common checks: missing provider, total or date, future date, filing window, miss
 - Inference switch: **Private** = `ONLY_ON_DEVICE`, **Hybrid** = `PREFER_ON_DEVICE` (Gemini Nano first, cloud fallback), **Cloud** = `ONLY_IN_CLOUD`.
 - Image in, structured JSON out. The `responseSchema` and prompt are built per claim type (provider, reference, party, date, currency, total, tax, category, confidence, line items).
 - A second call drafts a short, neutral note to the claimant listing what is missing.
-- Each card shows `ON-DEVICE` or `CLOUD`, read from `response.inferenceSource`.
-- App Check is on (reCAPTCHA Enterprise), with debug-token support for local runs and judges. Images are downscaled to 1024px before sending (fewer tokens). One AI call per document. On 429/503 the cloud chain is tried in order: `gemini-3.5-flash-lite`, `gemini-4-hydrogen`, `gemini-3.8-flash` (2 tries each, backoff). If all fail, a synthetic example shows its stored read (labelled STORED EXAMPLE READ), and your own upload becomes a blank card you can type in.
+- Each card shows `ON-DEVICE`, `CLOUD`, `STORED EXAMPLE READ` or `MANUAL`. AI reads use `response.inferenceSource`; synthetic stored reads and manual entry are labelled separately.
+- App Check is on (reCAPTCHA Enterprise), with debug-token support for local runs and judges. Images are downscaled to 1024px before sending (fewer tokens). One AI call reads each document (a second call drafts the claimant note when asked). On 429/503 the cloud chain is tried in order: `gemini-3.5-flash-lite`, `gemini-4-hydrogen`, `gemini-3.8-flash` (2 tries each, backoff). If all fail, a synthetic example shows its stored read (labelled STORED EXAMPLE READ), and your own upload becomes a blank card you can type in.
 
 ## Gemini Nano path, hardened (still untested on real hardware)
 
@@ -79,8 +79,8 @@ Everything here was written during the submission period (Nov 11 to Nov 30, 2026
 
 ## Testing instructions for judges
 
-1. Open https://hushmark.pages.dev (no login and no token: App Check uses reCAPTCHA Enterprise on this domain). Pick a desk, press a synthetic example (for example Motor: "Invoice before incident (held)"). Each card shows which path read it: ON-DEVICE or CLOUD.
-2. Chrome on desktop with Gemini Nano: open chrome://flags, enable "Prompt API for Gemini Nano" (and "Optimization Guide On Device Model" if listed), restart. The chip next to "Reading" shows the state: not downloaded (press "Download Gemini Nano"), downloading X%, ready, or not supported on this device. When ready, Hybrid and Private read on the device and the badge says ON-DEVICE. Without Nano, Hybrid uses the cloud (badge CLOUD) and Private tells you it cannot run. We could not test the real Nano model ourselves.
+1. Open https://hushmark.pages.dev (no login and no token: App Check uses reCAPTCHA Enterprise on this domain). Pick a desk, press a synthetic example (for example Motor: "Invoice before incident (held)"). Each card shows which path read it: ON-DEVICE, CLOUD, STORED EXAMPLE READ or MANUAL.
+2. Chrome on desktop with Gemini Nano: open chrome://flags, enable "Prompt API for Gemini Nano" (and "Optimization Guide On Device Model" if listed), restart. The chip next to "Reading" shows the state: not downloaded (press "Download Gemini Nano"), downloading X%, ready, or not supported on this device. When ready, Hybrid and Private read on the device and the badge says ON-DEVICE. Without Nano, Hybrid uses the cloud (badge CLOUD) and Private never uses the cloud: your own upload becomes a blank card you can type in, while synthetic examples show their stored read (STORED EXAMPLE READ). We could not test the real Nano model ourselves.
 3. Change a cap in "Rules, editable": every card re-checks at once. Try Export / Import rule pack and "Audit trail (JSON)".
 4. Cloud mode uses the shared free Gemini quota. If it returns 429 the site tries two other models, and a synthetic example falls back to a stored read (badge STORED EXAMPLE READ).
 5. Run it yourself: see "Run it" (own Firebase project, `.env.local`). `npm test` (rules, rule packs, audit) and `npm run test:e2e -- <url>` (14 Nano-state scenarios with a mocked LanguageModel).
@@ -95,6 +95,7 @@ No user pilot yet. No accounts or accounting-system sync. Accuracy on crumpled, 
 
 - About 1 in 5 in-network claims were denied by HealthCare.gov plans in 2023 (86 million denials). Of denials with a stated reason, 21% were administrative and 14% an excluded service; 6% were medical necessity. Source: KFF, https://www.kff.org/private-insurance/claims-denials-and-appeals-in-aca-marketplace-plans-in-2023/
 - Insurance fraud costs the US about $308.6B a year (all lines). Source: Coalition Against Insurance Fraud, 2022 study, https://insurancefraud.org/fraud-why-care
+- Aon Inpoint describes potential annual savings of 3% to over 8% from reducing claims leakage, depending on the line of business. This is not a measured result for Hushmark. Source: [Aon Inpoint, 2021](https://www.aon.com/data-analytic/tech-perspectives/20210201-tp-insurtech-claimssignal).
 - OJK estimates fraud at about 5% of health insurance claims in Indonesia. Source: Kontan, 13 Jun 2025, https://keuangan.kontan.co.id/news/ojk-perkirakan-fraud-asuransi-kesehatan-5-dari-total-klaim-ini-kata-pengamat
 - Users: first-line claims handlers at small insurers, TPAs and brokers. A wrongly paid claim is leakage; a wrongly denied one is an appeal. Hushmark flags document problems so a person looks first.
 - Not done: no pilot, no user quotes, no measured catch rate.
